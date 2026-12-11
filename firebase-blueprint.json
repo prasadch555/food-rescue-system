@@ -1,0 +1,363 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public operational profile for FoodBridge users without PII (email, phone, street address are isolated in private subcollection).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["ADMIN", "ORG_DONOR", "INDIVIDUAL_DONOR", "NGO", "VOLUNTEER"] },
+        "accountStatus": { "type": "string", "enum": ["EMAIL_VERIFICATION_PENDING", "PENDING_APPROVAL", "ACTIVE", "REJECTED", "SUSPENDED"] },
+        "organizationName": { "type": "string", "maxLength": 160 },
+        "organizationType": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "serviceAreas": { "type": "string", "maxLength": 240 },
+        "beneficiaryCategories": { "type": "string", "maxLength": 240 },
+        "peopleServed": { "type": "number" },
+        "collectionCapacity": { "type": "string", "maxLength": 120 },
+        "hasTransport": { "type": "boolean" },
+        "availability": { "type": "string", "maxLength": 120 },
+        "verifiedBadge": { "type": "boolean" },
+        "isSampleData": { "type": "boolean" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "accountStatus", "city", "verifiedBadge", "isSampleData", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated PII document accessible strictly to the profile owner and administrators.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "fullAddress": { "type": "string", "maxLength": 300 },
+        "pinCode": { "type": "string", "maxLength": 16 },
+        "ownerManagerName": { "type": "string", "maxLength": 120 },
+        "registrationNumber": { "type": "string", "maxLength": 80 },
+        "fssaiNumber": { "type": "string", "maxLength": 64 },
+        "documentNotes": { "type": "string", "maxLength": 400 },
+        "preferredArea": { "type": "string", "maxLength": 140 },
+        "emailVerified": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "fullAddress", "pinCode", "emailVerified", "updatedAt"]
+    },
+    "FoodDonation": {
+      "title": "FoodDonation",
+      "description": "Surplus safe food listing published by a verified hotel, restaurant, hostel, or individual donor.",
+      "type": "object",
+      "properties": {
+        "donationCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "donorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "donorRole": { "type": "string", "enum": ["ORG_DONOR", "INDIVIDUAL_DONOR"] },
+        "foodName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": ["Cooked Meals", "Rice Items", "Chapati and Curry", "Breakfast", "Bakery Products", "Fruits", "Vegetables", "Packed Meals", "Groceries", "Other"]
+        },
+        "description": { "type": "string", "maxLength": 600 },
+        "foodType": { "type": "string", "enum": ["Vegetarian", "Non-Vegetarian", "Vegan"] },
+        "quantity": { "type": "number" },
+        "remainingQuantity": { "type": "number" },
+        "quantityUnit": { "type": "string", "enum": ["Meals", "Plates", "Kilograms", "Packets"] },
+        "estimatedMeals": { "type": "number" },
+        "preparationDatetime": { "type": "string", "maxLength": 40 },
+        "lastSafeConsumptionDatetime": { "type": "string", "maxLength": 40 },
+        "pickupDeadline": { "type": "string", "maxLength": 40 },
+        "storageConditions": { "type": "string", "maxLength": 200 },
+        "allergenInfo": { "type": "string", "maxLength": 200 },
+        "safetyDeclared": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "pickupArea": { "type": "string", "maxLength": 140 },
+        "city": { "type": "string", "maxLength": 80 },
+        "pinCode": { "type": "string", "maxLength": 16 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "additionalInstructions": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["AVAILABLE", "PARTIALLY_CLAIMED", "FULLY_CLAIMED", "COMPLETED", "CANCELLED", "EXPIRED"] },
+        "isSampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "donationCode", "donorUid", "donorName", "donorRole", "foodName", "category", "description",
+        "foodType", "quantity", "remainingQuantity", "quantityUnit", "estimatedMeals",
+        "preparationDatetime", "lastSafeConsumptionDatetime", "pickupDeadline",
+        "storageConditions", "allergenInfo", "safetyDeclared", "imageUrl",
+        "pickupArea", "city", "pinCode", "latitude", "longitude",
+        "additionalInstructions", "status", "isSampleData", "createdAt", "updatedAt"
+      ]
+    },
+    "DonationPickupContact": {
+      "title": "DonationPickupContact",
+      "description": "Protected donor pickup contact details isolated from public listings.",
+      "type": "object",
+      "properties": {
+        "donorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pickupAddress": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "contactPerson": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contactNumber": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["donorUid", "pickupAddress", "contactPerson", "contactNumber", "updatedAt"]
+    },
+    "FoodRequest": {
+      "title": "FoodRequest",
+      "description": "NGO claim or partial-quantity request against a live food donation.",
+      "type": "object",
+      "properties": {
+        "donationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationCode": { "type": "string", "maxLength": 32 },
+        "foodName": { "type": "string", "maxLength": 120 },
+        "donorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorName": { "type": "string", "maxLength": 120 },
+        "ngoUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ngoName": { "type": "string", "maxLength": 120 },
+        "requestedQuantity": { "type": "number" },
+        "approvedQuantity": { "type": "number" },
+        "quantityUnit": { "type": "string", "maxLength": 24 },
+        "estimatedMeals": { "type": "number" },
+        "status": { "type": "string", "enum": ["REQUEST_SUBMITTED", "ACCEPTED", "REJECTED", "CANCELLED", "COMPLETED"] },
+        "pickupCode": { "type": "string", "maxLength": 16 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "isSampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "donationId", "donationCode", "foodName", "donorUid", "donorName",
+        "ngoUid", "ngoName", "requestedQuantity", "approvedQuantity",
+        "quantityUnit", "estimatedMeals", "status", "pickupCode", "notes",
+        "isSampleData", "createdAt", "updatedAt"
+      ]
+    },
+    "FoodCollection": {
+      "title": "FoodCollection",
+      "description": "Food rescue pickup, volunteer assignment, and transit tracking record.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationCode": { "type": "string", "maxLength": 32 },
+        "foodName": { "type": "string", "maxLength": 120 },
+        "donorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "donorName": { "type": "string", "maxLength": 120 },
+        "ngoUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ngoName": { "type": "string", "maxLength": 120 },
+        "volunteerUid": { "type": "string", "maxLength": 128 },
+        "volunteerName": { "type": "string", "maxLength": 120 },
+        "collectedQuantity": { "type": "number" },
+        "distributedQuantity": { "type": "number" },
+        "quantityUnit": { "type": "string", "maxLength": 24 },
+        "pickupCode": { "type": "string", "maxLength": 16 },
+        "pickupVerified": { "type": "boolean" },
+        "pickupLocation": { "type": "string", "maxLength": 200 },
+        "deliveryLocation": { "type": "string", "maxLength": 200 },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "deliveryLat": { "type": "number" },
+        "deliveryLng": { "type": "number" },
+        "vehicleDetails": { "type": "string", "maxLength": 120 },
+        "pickupDate": { "type": "string", "maxLength": 40 },
+        "pickupTime": { "type": "string", "maxLength": 40 },
+        "collectionStatus": {
+          "type": "string",
+          "enum": ["ACCEPTED", "READY_FOR_PICKUP", "PICKED_UP", "IN_TRANSIT", "DELIVERED_TO_NGO", "DISTRIBUTED", "COMPLETED"]
+        },
+        "collectionImage": { "type": "string", "maxLength": 500 },
+        "deliveryImage": { "type": "string", "maxLength": 500 },
+        "remarks": { "type": "string", "maxLength": 400 },
+        "isSampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "requestId", "donationId", "donationCode", "foodName", "donorUid", "donorName",
+        "ngoUid", "ngoName", "volunteerUid", "volunteerName", "collectedQuantity",
+        "distributedQuantity", "quantityUnit", "pickupCode", "pickupVerified",
+        "pickupLocation", "deliveryLocation", "pickupLat", "pickupLng",
+        "deliveryLat", "deliveryLng", "vehicleDetails", "pickupDate", "pickupTime",
+        "collectionStatus", "collectionImage", "deliveryImage", "remarks",
+        "isSampleData", "createdAt", "updatedAt"
+      ]
+    },
+    "FoodDistribution": {
+      "title": "FoodDistribution",
+      "description": "Verified distribution log recording meals delivered to beneficiary communities.",
+      "type": "object",
+      "properties": {
+        "collectionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationCode": { "type": "string", "maxLength": 32 },
+        "foodName": { "type": "string", "maxLength": 120 },
+        "ngoUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ngoName": { "type": "string", "maxLength": 120 },
+        "volunteerName": { "type": "string", "maxLength": 120 },
+        "quantityDistributed": { "type": "number" },
+        "quantityUnit": { "type": "string", "maxLength": 24 },
+        "peopleBenefited": { "type": "number" },
+        "beneficiaryCategory": {
+          "type": "string",
+          "enum": ["Orphanages", "Homeless People", "Poor Families", "Old-Age Homes", "Shelter Homes", "Other Underprivileged Communities"]
+        },
+        "distributionArea": { "type": "string", "maxLength": 140 },
+        "distributionDate": { "type": "string", "maxLength": 40 },
+        "distributionImage": { "type": "string", "maxLength": 500 },
+        "remarks": { "type": "string", "maxLength": 400 },
+        "isSampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "collectionId", "donationId", "donationCode", "foodName", "ngoUid", "ngoName",
+        "volunteerName", "quantityDistributed", "quantityUnit", "peopleBenefited",
+        "beneficiaryCategory", "distributionArea", "distributionDate",
+        "distributionImage", "remarks", "isSampleData", "createdAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification scoped strictly to a recipient user.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "type": { "type": "string", "enum": ["SYSTEM", "DONATION", "REQUEST", "COLLECTION", "DISTRIBUTION", "APPROVAL", "SAFETY"] },
+        "relatedId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "senderUid", "title", "message", "type", "relatedId", "read", "createdAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Food safety or service issue report reviewed by platform administrators.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "category": { "type": "string", "enum": ["Food Safety", "Pickup Delay", "No-Show", "Quantity Mismatch", "Other"] },
+        "relatedDonationId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED", "DISMISSED"] },
+        "adminNotes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reporterName", "subject", "description", "category", "relatedDonationId", "status", "adminNotes", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact inquiry readable only by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "organization", "message", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only security and governance audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetCollection": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "action", "targetCollection", "targetId", "details", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-verified administrator allowlist entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "AppMeta": {
+      "title": "AppMeta",
+      "description": "Singleton metadata such as demonstration seed sentinel.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public operational directory profile (zero PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only and Admin-only isolated PII document."
+    },
+    "/donations/{donationId}": {
+      "schema": { "$ref": "#/entities/FoodDonation" },
+      "description": "Live food donations with food safety metadata and area coordinates."
+    },
+    "/donations/{donationId}/pickupDetails/{docId}": {
+      "schema": { "$ref": "#/entities/DonationPickupContact" },
+      "description": "Protected donor pickup street address and phone contact."
+    },
+    "/foodRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FoodRequest" },
+      "description": "NGO claim requests against available food donations."
+    },
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/FoodCollection" },
+      "description": "Food rescue pickup, transit, and volunteer tracking records."
+    },
+    "/distributions/{distributionId}": {
+      "schema": { "$ref": "#/entities/FoodDistribution" },
+      "description": "Community distribution logs and beneficiary counts."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped in-app notifications."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Food safety and operational complaints."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form inquiries restricted to admin read."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only governance and approval audit logs."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator privilege directory."
+    },
+    "/appMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/AppMeta" },
+      "description": "Application metadata and demo seed sentinel."
+    }
+  }
+}

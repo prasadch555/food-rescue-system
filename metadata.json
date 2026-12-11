@@ -1,0 +1,6 @@
+{
+  "name": "FoodBridge – Smart Food Rescue & Donation Management",
+  "description": "Save Food. Share Hope. Feed Lives. Connect food donors, hotels, restaurants, hostels, NGOs, and volunteers to rescue safe surplus food and track every meal from kitchen to community.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
